@@ -21,7 +21,7 @@ export const QueryMixin = (BaseClass) => class extends BaseClass {
     get opportunityQuery() {
         if(!this.userId) return;
 
-        return gql`query OpportunityInfo(@userId: ID!) {
+        return gql`query OpportunityInfo($userId: ID!) {
         uiapi {
           query {
             Opportunity (where: { OwnerId: { eq: $userId } }) {
